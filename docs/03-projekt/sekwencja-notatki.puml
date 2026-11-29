@@ -1,0 +1,43 @@
+@startuml
+actor "Gracz" as Player
+participant "EkranNotatek\n(UI M3)" as UI
+participant "Moduł Logiki\n(ViewModel)" as Logic
+participant "NotatkaTaktyczna" as Note
+participant "Repozytorium\n(Room DB)" as Repo
+
+Player -> UI : klika przycisk "+" (Nowa notatka)
+activate UI
+UI --> Player : wyświetla formularz notatki
+deactivate UI
+
+Player -> UI : wpisuje tytuł, treść, wybiera mapę i klika "Zapisz"
+activate UI
+UI -> Logic : zapiszNotatke(tytul, tresc, mapaId)
+activate Logic
+
+Logic -> Logic : walidujDane(tytul, tresc)
+
+alt dane poprawne (tytuł i treść niepuste)
+  create Note
+  Logic -> Note : <<create>>
+  Logic -> Note : aktualizujTresc(tytul, tresc)
+  activate Note
+  Note --> Logic : zaktualizowano
+  deactivate Note
+
+  Logic -> Repo : zapiszWpis(notatka)
+  activate Repo
+  Repo --> Logic : potwierdzenieZapisu (id)
+  deactivate Repo
+
+  Logic --> UI : sukcesZapisu
+  UI --> Player : zamyka formularz i odświeża listę notatek
+else pusty tytuł lub treść
+  Logic --> UI : bladWalidacji("Uzupełnij wymagane pola")
+  UI --> Player : podświetla puste pole komunikatem błędu
+end
+
+deactivate Logic
+deactivate UI
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+skinparam componentStyle uml2
+
+component "Aplikacja Mobilna UI\n(Jetpack Compose M3)" as UI
+component "Moduł Logiki Taktycznej\n(Domain & ViewModels)" as LOGIC
+component "Moduł Dostępu do Danych\n(Repository & Offline Cache)" as DATA
+component "Adapter Systemowy\n(Platform Bridge)" as PLAT
+
+database "Lokalna Baza SQLite / Room" as DB
+cloud "Steam News API\n(Zewnętrzne API)" as STEAM
+node "Systemowy Schowek Android" as CLIP
+
+interface "ITacticalService" as ILOGIC
+interface "IRepository" as IDATA
+interface "IClipboardService" as IPLAT
+
+' Interfejsy dostarczane (lizaki) i wymagane (gniazda)
+LOGIC -- ILOGIC
+UI -( ILOGIC
+
+DATA -- IDATA
+LOGIC -( IDATA
+
+PLAT -- IPLAT
+UI -( IPLAT
+
+' Połączenia z elementami zewnętrznymi / infrastrukturą
+DATA --> DB : SQL / Room DAO
+DATA ..> STEAM : HTTPS / JSON (opcjonalnie)
+PLAT --> CLIP : ClipboardManager
+
+@enduml

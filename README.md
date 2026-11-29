@@ -19,3 +19,4 @@
 * **Spotkanie 3 – Struktura klas i pakietów:**
   * [Analiza klas, diagram klas i diagram pakietów](docs/03-projekt/analiza-klas.md)
   * [Tabela pokrycia funkcjonalności przez klasy](docs/03-projekt/pokrycie-funkcjonalnosci.md)
+  * [Architektura komponentów i diagramy sekwencji](docs/03-projekt/architektura-komponenty.md)

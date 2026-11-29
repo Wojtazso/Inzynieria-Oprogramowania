@@ -1,0 +1,56 @@
+@startuml
+actor "Gracz" as Player
+participant "EkranGranatow\n(UI M3)" as UI
+participant "Moduł Logiki\n(ViewModel)" as Logic
+participant "Repozytorium\n(Room DB)" as Repo
+participant "RzutGranatu" as Grenade
+
+Player -> UI : wybiera mapę (np. Mirage)
+activate UI
+UI -> Logic : zaladujRzutyDlaMapy(mapaId)
+activate Logic
+Logic -> Repo : pobierzRzuty(mapaId)
+activate Repo
+Repo --> Logic : listaRzutow : List<RzutGranatu>
+deactivate Repo
+Logic --> UI : wyswietlListe(listaRzutow)
+deactivate Logic
+UI --> Player : pokazuje rzuty na Mirage
+deactivate UI
+
+opt Gracz wybiera filtry (typ i strona)
+  Player -> UI : zaznacza filtr (SMOKE, TERRORIST)
+  activate UI
+  UI -> Logic : filtrujRzuty(SMOKE, TERRORIST)
+  activate Logic
+  loop dla każdego rzutu na liście
+    Logic -> Grenade : dopasujFiltr(SMOKE, TERRORIST)
+    activate Grenade
+    Grenade --> Logic : wynik : boolean
+    deactivate Grenade
+  end
+  alt znaleziono pasujące rzuty
+    Logic --> UI : przefiltrowanaLista
+    UI --> Player : odświeża listę rzutów
+  else brak wyników dla filtrów
+    Logic --> UI : pustaLista
+    UI --> Player : komunikat "Brak rzutów" + przycisk resetu
+  end
+  deactivate Logic
+  deactivate UI
+end
+
+Player -> UI : klika wybrany rzut
+activate UI
+UI -> Logic : pobierzSzczegolyRzutu(rzutId)
+activate Logic
+Logic -> Repo : pobierzKrokiInstrukcji(rzutId)
+activate Repo
+Repo --> Logic : listaKrokow : List<KrokInstrukcji>
+deactivate Repo
+Logic --> UI : daneInstrukcji
+deactivate Logic
+UI --> Player : wyświetla opis, technikę i obrazy rzutu
+deactivate UI
+
+@enduml
