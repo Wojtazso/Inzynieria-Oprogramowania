@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Gracz" as Player
+actor "Moderator bazy" as Mod
+actor "Steam News API" as SteamAPI <<system>>
+actor "Systemowy Schowek Android" as Clipboard <<system>>
+
+rectangle "CS2 autoexec" {
+  usecase "Wybierz mapę turniejową" as UC1
+  usecase "Przeglądaj rzuty granatów" as UC2
+  usecase "Filtruj rzuty po typie i stronie" as UC3
+  usecase "Wyświetl instrukcję rzutu" as UC4
+  usecase "Zarządzaj notatkami taktycznymi" as UC5
+  usecase "Przeglądaj komendy konsolowe" as UC6
+  usecase "Skopiuj komendę do schowka" as UC7
+  usecase "Przeglądaj aktualizacje gry" as UC8
+  usecase "Zarządzaj bazą granatów i aktualizacji" as UC9
+}
+
+Player --> UC1
+Player --> UC5
+Player --> UC6
+Player --> UC8
+
+Mod --> UC9
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> UC4 : <<include>>
+UC6 ..> UC7 : <<include>>
+
+UC3 ..> UC2 : <<extend>>
+
+UC7 --> Clipboard
+UC8 <-- SteamAPI
+UC9 <-- SteamAPI
+
+@enduml
