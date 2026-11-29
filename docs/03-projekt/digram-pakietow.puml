@@ -1,0 +1,37 @@
+@startuml
+skinparam packageStyle rectangle
+
+package "ui (Prezentacja M3)" {
+  class EkranGlowny
+  class EkranGranatow
+  class EkranNotatek
+  class EkranKomend
+  class EkranAktualizacji
+}
+
+package "domain (Logika i Model Dziedziny)" {
+  class Mapa
+  class RzutGranatu
+  class KrokInstrukcji
+  class NotatkaTaktyczna
+  class KomendaKonsolowa
+  class AktualizacjaGry
+  abstract class WpisBazy
+  interface RepozytoriumDanych
+}
+
+package "data (Dostęp do danych - Room / API)" {
+  class LokalnaBazaRoom
+  class ImplementacjaRepozytorium
+  class KlientSteamNewsAPI
+}
+
+package "platform (Usługi systemowe Android)" {
+  class MenedzerSchowka
+}
+
+"ui (Prezentacja M3)" ..> "domain (Logika i Model Dziedziny)" : wywołuje logikę i używa modeli
+"ui (Prezentacja M3)" ..> "platform (Usługi systemowe Android)" : kopiuje komendy
+"data (Dostęp do danych - Room / API)" ..> "domain (Logika i Model Dziedziny)" : implementuje interfejsy repozytorium
+
+@enduml

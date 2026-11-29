@@ -1,0 +1,92 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum TypGranatu {
+  SMOKE
+  FLASHBANG
+  MOLOTOV
+  HE_GRENADE
+}
+
+enum StronaMapy {
+  TERRORIST
+  COUNTER_TERRORIST
+}
+
+enum KategoriaKomendy {
+  TRENING
+  CELOWNIK
+  HUD_DZWIEK
+  SIEC
+}
+
+abstract class WpisBazy {
+  # id : Long
+  # dataModyfikacji : LocalDateTime
+  + {abstract} pobierzPodsumowanie() : String
+}
+
+class Mapa {
+  - id : Long
+  - nazwa : String
+  - czyAktywnaPula : boolean
+  - sciezkaMiniatury : String
+  + pobierzLiczbeRzutow() : int
+}
+
+class RzutGranatu {
+  - id : Long
+  - nazwaCelu : String
+  - pozycjaStartowa : String
+  - typ : TypGranatu
+  - strona : StronaMapy
+  - technikaRzutu : String
+  + dopasujFiltr(typ : TypGranatu, strona : StronaMapy) : boolean
+}
+
+class KrokInstrukcji {
+  - numerKroku : int
+  - opis : String
+  - sciezkaObrazu : String
+  + pobierzObraz() : String
+}
+
+class NotatkaTaktyczna {
+  - tytul : String
+  - tresc : String
+  - kategoria : String
+  + aktualizujTresc(nowyTytul : String, nowaTresc : String) : void
+  + pobierzPodsumowanie() : String
+}
+
+class KomendaKonsolowa {
+  - id : Long
+  - skladnia : String
+  - opis : String
+  - kategoria : KategoriaKomendy
+  + kopiujDoSchowka(schowek : MenedzerSchowka) : boolean
+}
+
+class AktualizacjaGry {
+  - wersjaPatcha : String
+  - opisZmian : String
+  - czyPrzeczytana : boolean
+  + oznaczJakoPrzeczytana() : void
+  + pobierzPodsumowanie() : String
+}
+
+class MenedzerSchowka {
+  - etykieta : String
+  + zapiszTekst(tekst : String) : boolean
+}
+
+Mapa "1" o-- "0..*" RzutGranatu : zawiera >
+RzutGranatu "1" *-- "1..*" KrokInstrukcji : składa się z >
+Mapa "0..1" <-- "0..*" NotatkaTaktyczna : dotyczy >
+
+WpisBazy <|-- NotatkaTaktyczna
+WpisBazy <|-- AktualizacjaGry
+
+KomendaKonsolowa ..> MenedzerSchowka : <<use>>
+
+@enduml
