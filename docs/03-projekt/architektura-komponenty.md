@@ -12,9 +12,9 @@ Architektura systemu **Autoexec** została podzielona na **4 główne komponenty
 | **Adapter Systemowy (Platform Bridge)** | Izolacja wywołań natywnego API systemu Android (obsługa schowka systemowego). | `IClipboardService` | `Systemowy Schowek Android` | Zamyka zależności od bibliotek systemowych Androida w jednym wymiennym komponencie, ułatwiając testowanie jednostkowe. |
 
 ### Komponenty zewnętrzne i infrastrukturalne:
-* **Lokalna Baza SQLite / Room:** Trwały magazyn przechowujący mapy, rzuty granatów, kroki instrukcji, komendy oraz notatki taktyczne offline.
-* **Steam News API:** Zewnętrzny serwis sieciowy udostępniający oficjalne komunikaty o aktualizacjach gry CS2 (opcjonalne źródło synchronizacji).
-* **Systemowy Schowek Android:** Mechanizm systemu operacyjnego przyjmujący skopiowane komendy konsolowe.
+- **Lokalna Baza SQLite / Room:** Trwały magazyn przechowujący mapy, rzuty granatów, kroki instrukcji, komendy oraz notatki taktyczne offline.
+- **Steam News API:** Zewnętrzny serwis sieciowy udostępniający oficjalne komunikaty o aktualizacjach gry CS2 (opcjonalne źródło synchronizacji).
+- **Systemowy Schowek Android:** Mechanizm systemu operacyjnego przyjmujący skopiowane komendy konsolowe.
 
 ## 2. Diagram komponentów (Zadanie 4.2)
 ![Diagram komponentów](diagram-komponentow.png)
@@ -29,10 +29,10 @@ Do szczegółowej analizy dynamicznej wybrano dwa najbardziej złożone scenariu
 ## 4. Diagramy sekwencji (Zadanie 4.4)
 
 ### 4.1. Przeglądanie i filtrowanie rzutów granatów
-![Diagram sekwencji - Granaty](sekwencja-granaty.png)
+![Diagram sekwencji - Granaty](sekwenacja-granatow.png)
 
 ### 4.2. Tworzenie nowej notatki taktycznej
-![Diagram sekwencji - Notatki](sekwencja-notatki.png)
+![Diagram sekwencji - Notatki](sekwenacja-notatek.png)
 
 ---
 
