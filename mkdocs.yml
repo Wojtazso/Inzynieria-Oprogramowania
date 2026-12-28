@@ -1,0 +1,17 @@
+site_name: CS2 Autoexec - Dokumentacja Inżynierii Oprogramowania
+nav:
+  - Wprowadzenie: index.md
+  - 01 Opis systemu:
+      - Karta systemu: 01-opis-systemu/karta-systemu.md
+      - RFI: 01-opis-systemu/rfi.md
+      - RFP: 01-opis-systemu/rfp.md
+  - 02 Wymagania:
+      - Specyfikacja wymagań: 02-wymagania/specyfikacja-wymagan.md
+      - Scenariusze UC: 02-wymagania/scenariusze.md
+      - Macierz śledzenia: 02-wymagania/macierz-sledzenia.md
+  - 03 Projekt:
+      - Analiza klas: 03-projekt/analiza-klas.md
+      - Pokrycie funkcjonalności: 03-projekt/pokrycie-funkcjonalnosci.md
+      - Architektura i komponenty: 03-projekt/architektura-komponenty.md
+  - 04 Testy:
+      - Procesy i testy: 04-testy/testy.md

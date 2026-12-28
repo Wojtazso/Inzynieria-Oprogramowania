@@ -1,0 +1,56 @@
+@startuml
+title Proces biznesowy: Wyszukiwanie i realizacja rzutu granatu oraz kopiowanie komendy
+
+|Gracz|
+start
+:Uruchamia aplikację CS2 Autoexec;
+:Wybiera kafelek "Granaty";
+
+|UI (Jetpack Compose)|
+:Przekazuje żądanie przez ITacticalService;
+
+|LOGIC (Domain & ViewModels)|
+:Pobiera listę map przez IRepository;
+
+|DATA (Repository & DB)|
+:Odczytuje aktywne mapy z SQLite / Room;
+
+|Gracz|
+:Wybiera mapę (np. Mirage);
+
+|LOGIC (Domain & ViewModels)|
+if (Czy ustawiono filtry?) then (tak)
+  :Wykonuje dopasujFiltr(typ, strona);
+else (nie)
+  :Pozostawia pełną listę rzutów;
+endif
+
+if (Czy znaleziono pasujące rzuty?) then (tak)
+  |UI (Jetpack Compose)|
+  :Wyświetla listę rzutów;
+  |Gracz|
+  :Wybiera konkretny rzut granatu;
+  |DATA (Repository & DB)|
+  fork
+    :Ładuje opis słowny i technikę rzutu;
+  fork again
+    :Ładuje obrazy KrokInstrukcji;
+  end fork
+  |UI (Jetpack Compose)|
+  :Wyświetla pełną instrukcję;
+  |Gracz|
+  if (Czy kopiuje powiązaną komendę?) then (tak)
+    :Klika "Kopiuj";
+    |PLAT (Platform Bridge)|
+    :Wywołuje IClipboardService -> ClipboardManager;
+    |UI (Jetpack Compose)|
+    :Wyświetla potwierdzenie (Snackbar);
+  else (nie)
+  endif
+else (nie)
+  |UI (Jetpack Compose)|
+  :Wyświetla komunikat o braku wyników;
+endif
+
+stop
+@enduml
