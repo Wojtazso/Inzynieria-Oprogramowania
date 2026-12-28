@@ -29,10 +29,10 @@ Do szczegółowej analizy dynamicznej wybrano dwa najbardziej złożone scenariu
 ## 4. Diagramy sekwencji (Zadanie 4.4)
 
 ### 4.1. Przeglądanie i filtrowanie rzutów granatów
-![Diagram sekwencji - Granaty](sekwenacja-granatow.png)
+![Diagram sekwencji - Granaty](sekwencja-granatow.png)
 
 ### 4.2. Tworzenie nowej notatki taktycznej
-![Diagram sekwencji - Notatki](sekwenacja-notatek.png)
+![Diagram sekwencji - Notatki](sekwencja-notatek.png)
 
 ---
 
